@@ -1,0 +1,9 @@
+openai
+whisper
+pandas
+numpy
+faiss-cpu
+langchain
+joblib
+tqdm
+python-dotenv
