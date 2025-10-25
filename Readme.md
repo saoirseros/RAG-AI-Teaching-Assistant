@@ -1,40 +1,44 @@
-RAG AI Teaching Assistant: Contextual Q&A from Educational Videos
+# RAG AI Teaching Assistant
 
-This project implements a Retrieval-Augmented Generation (RAG) system using Large Language Models (LLMs) and Vector Databases to provide contextual answers from video content.
+This project implements a **Retrieval-Augmented Generation (RAG)** system using **Large Language Models (LLMs)** and **Vector Databases** to provide **contextual, accurate answers** from educational video content.
 
-Key Features:
 
--Video-to-Text Pipeline: Converts lecture content into searchable transcripts.
--Vectorized Retrieval: Uses embeddings for efficient, semantic search across large datasets.
--Contextual Q&A: Generates highly accurate answers grounded in the video material.
+# Key Features
 
-Technology Stack:
+- **Video-to-Text Pipeline:** Converts lecture videos into searchable text transcripts.  
+- **Vectorized Retrieval:** Uses embeddings and FAISS for efficient, semantic search across large datasets.  
+- **Contextual Q&A:** Generates precise, grounded answers directly from the educational video material.
 
-Python, OpenAI API, Whisper, Pandas, NumPy, FAISS, LangChain, Joblib
 
-How to Set Up and Use the Assistant:
+# Technology Stack
 
-Prerequisites
+| Layer | Technologies Used |
+|-------|--------------------|
+| **Programming Language** | Python |
+| **AI/LLM API** | OpenAI API |
+| **Speech-to-Text** | Whisper |
+| **Data Handling** | Pandas, NumPy |
+| **Vector Database** | FAISS |
+| **Orchestration & Retrieval** | LangChain |
+| **Serialization** | Joblib |
 
--Python 3.x installed
--A valid OpenAI API Key (set as an environment variable)
 
-Step 1 - Environment Setup
+# Getting Started
 
-git clone [YOUR_GITHUB_LINK]
+### Prerequisites
+- **Python 3.x** installed  
+- **OpenAI API Key** (set as an environment variable)
+
+
+### Step 1 — Environment Setup
+
+
+git clone https://github.com/saoirseros/RAG-AI-Teaching-Assistant
+
+cd RAG-AI-Teaching-Assistant
+
+### Install dependencies
 pip install -r requirements.txt
+trieves the most relevant text chunks.
 
-Step 2 - Collect Your Videos
-Move all your video files into the /videos directory.
-
-Step 3 - Data Preprocessing Pipeline
-
-python video_to_mp3.py	Extracts the audio track from all video files.
-python mp3_to_json.py	Uses the Whisper API to transcribe audio files into structured JSON transcripts.
-python preprocess_json.py	Generates embeddings for text chunks and indexes them using FAISS for fast retrieval. The data is saved as a Joblib pickle.
-
-Step 4 - Prompt Generation and LLM Interaction
-
--The application loads the FAISS index and Joblib pickle into memory.
--The user’s query is processed, and LangChain retrieves the most relevant text chunks.
 -A context-rich prompt is generated and sent to the LLM, which returns the final, grounded answer.
